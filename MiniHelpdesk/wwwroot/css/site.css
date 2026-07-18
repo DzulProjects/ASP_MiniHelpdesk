@@ -1,0 +1,98 @@
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav .nav-link {
+    padding: 0.75rem 1.25rem;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.sidebar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: #0d6efd;
+}
+
+.sidebar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left-color: #0d6efd;
+}
+
+/* Page Content */
+#page-content {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Table Styles */
+.table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+}
+
+/* Badge Styles */
+.badge-priority-high {
+    background-color: #dc3545;
+}
+
+.badge-priority-medium {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-priority-low {
+    background-color: #6c757d;
+}
+
+.badge-status-open {
+    background-color: #0d6efd;
+}
+
+.badge-status-inprogress {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-status-resolved {
+    background-color: #198754;
+}
+
+.badge-status-closed {
+    background-color: #6c757d;
+}
+
+/* Login/Register Pages */
+.auth-container {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+    }
+
+    .sidebar.show {
+        width: 250px;
+    }
+}

@@ -1,0 +1,52 @@
+@model MiniHelpdesk.ViewModels.Ticket.TicketDetailViewModel
+@{
+    ViewData["Title"] = "Delete Ticket";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Delete Ticket @Model.Ticket.TicketNo</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to List
+    </a>
+</div>
+
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirm Deletion</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+            <strong>Warning!</strong> This action cannot be undone. All comments associated with this ticket will also be deleted.
+        </div>
+
+        <h4 class="mb-3">@Model.Ticket.Title</h4>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong>Ticket #:</strong> @Model.Ticket.TicketNo</p>
+                <p><strong>Category:</strong> @Model.Ticket.Category?.Name</p>
+                <p><strong>Created By:</strong> @Model.Ticket.Creator?.FullName</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Status:</strong> @Model.Ticket.Status</p>
+                <p><strong>Priority:</strong> @Model.Ticket.Priority</p>
+                <p><strong>Created:</strong> @Model.Ticket.CreatedAt.ToString("MMM dd, yyyy")</p>
+            </div>
+        </div>
+
+        <p><strong>Description:</strong></p>
+        <p class="border p-3 bg-light">@Model.Ticket.Description</p>
+
+        <form asp-action="Delete" method="post" class="mt-4">
+            <input type="hidden" name="id" value="@Model.Ticket.Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Yes, Delete Ticket
+                </button>
+                <a asp-action="Details" asp-route-id="@Model.Ticket.Id" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

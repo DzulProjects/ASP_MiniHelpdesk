@@ -1,0 +1,98 @@
+@using Microsoft.AspNetCore.Identity
+@using MiniHelpdesk.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MiniHelpdesk</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <!-- Authenticated Layout with Sidebar -->
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar -->
+            <div class="bg-dark text-white sidebar" id="sidebar">
+                <div class="sidebar-header p-3">
+                    <h4 class="mb-0"><i class="bi bi-headset"></i> MiniHelpdesk</h4>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Dashboard" asp-action="Index">
+                                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Ticket" asp-action="Index">
+                                <i class="bi bi-ticket-detailed me-2"></i> Tickets
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" asp-controller="Category" asp-action="Index">
+                                <i class="bi bi-tags me-2"></i> Categories
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="User" asp-action="Index">
+                                    <i class="bi bi-people me-2"></i> Users
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Page Content -->
+            <div id="page-content" class="flex-grow-1">
+                <!-- Top Navbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white border-bottom px-3">
+                    <button class="btn btn-sm btn-outline-secondary me-3" id="sidebarToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <ul class="navbar-nav ms-auto">
+                        @await Html.PartialAsync("_LoginPartial")
+                    </ul>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="p-4">
+                    @await Html.PartialAsync("_AlertPartial")
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Unauthenticated Layout -->
+        <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+            <a class="navbar-brand" asp-controller="Account" asp-action="Login">
+                <i class="bi bi-headset"></i> MiniHelpdesk
+            </a>
+            <ul class="navbar-nav ms-auto">
+                @await Html.PartialAsync("_LoginPartial")
+            </ul>
+        </nav>
+
+        <main class="container mt-5">
+            @await Html.PartialAsync("_AlertPartial")
+            @RenderBody()
+        </main>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

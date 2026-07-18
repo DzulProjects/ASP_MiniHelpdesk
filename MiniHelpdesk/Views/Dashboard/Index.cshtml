@@ -1,0 +1,146 @@
+@model MiniHelpdesk.ViewModels.Dashboard.DashboardViewModel
+@using MiniHelpdesk.Models.Enums
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Open</h6>
+                        <h2 class="mb-0">@Model.OpenTickets</h2>
+                    </div>
+                    <i class="bi bi-envelope fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">In Progress</h6>
+                        <h2 class="mb-0">@Model.InProgressTickets</h2>
+                    </div>
+                    <i class="bi bi-hourglass-split fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Resolved</h6>
+                        <h2 class="mb-0">@Model.ResolvedTickets</h2>
+                    </div>
+                    <i class="bi bi-check-circle fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Closed</h6>
+                        <h2 class="mb-0">@Model.ClosedTickets</h2>
+                    </div>
+                    <i class="bi bi-archive fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Tickets -->
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Latest Tickets</h5>
+    </div>
+    <div class="card-body">
+        @if (Model.LatestTickets.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ticket in Model.LatestTickets)
+                        {
+                            <tr>
+                                <td><a asp-controller="Ticket" asp-action="Details" asp-route-id="@ticket.Id">@ticket.TicketNo</a></td>
+                                <td>@ticket.Title</td>
+                                <td>@ticket.Category?.Name</td>
+                                <td>
+                                    @switch (ticket.Priority)
+                                    {
+                                        case TicketPriority.High:
+                                            <span class="badge badge-priority-high">High</span>
+                                            break;
+                                        case TicketPriority.Medium:
+                                            <span class="badge badge-priority-medium">Medium</span>
+                                            break;
+                                        case TicketPriority.Low:
+                                            <span class="badge badge-priority-low">Low</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    @switch (ticket.Status)
+                                    {
+                                        case TicketStatus.Open:
+                                            <span class="badge badge-status-open">Open</span>
+                                            break;
+                                        case TicketStatus.InProgress:
+                                            <span class="badge badge-status-inprogress">In Progress</span>
+                                            break;
+                                        case TicketStatus.Resolved:
+                                            <span class="badge badge-status-resolved">Resolved</span>
+                                            break;
+                                        case TicketStatus.Closed:
+                                            <span class="badge badge-status-closed">Closed</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@ticket.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-end mt-3">
+                <a asp-controller="Ticket" asp-action="Index" class="btn btn-outline-primary">
+                    View All Tickets <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-inbox fs-1"></i>
+                <p class="mt-2">No tickets yet. Create your first ticket to get started!</p>
+                <a asp-controller="Ticket" asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create Ticket
+                </a>
+            </div>
+        }
+    </div>
+</div>

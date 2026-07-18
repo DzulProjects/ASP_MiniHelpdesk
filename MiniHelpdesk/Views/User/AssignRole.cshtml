@@ -1,0 +1,97 @@
+@model MiniHelpdesk.ViewModels.User.UserAssignRoleViewModel
+
+@{
+    ViewData["Title"] = "Assign Role";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <h2><i class="bi bi-shield-check"></i> Assign Role</h2>
+            <p class="text-muted">Change the role for @Model.FullName</p>
+        </div>
+        <div class="col text-end">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> User Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">@Model.FullName</dd>
+
+                        <dt class="col-sm-3">Email</dt>
+                        <dd class="col-sm-9">@Model.Email</dd>
+
+                        <dt class="col-sm-3">Current Role</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Role == "Admin")
+                            {
+                                <span class="badge bg-danger">@Model.Role</span>
+                            }
+                            else if (Model.Role == "Staff")
+                            {
+                                <span class="badge bg-primary">@Model.Role</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@(string.IsNullOrEmpty(Model.Role) ? "No Role" : Model.Role)</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-shield-check"></i> Role Assignment</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AssignRole" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display: @(ViewData.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="Role" class="form-label"></label>
+                            <select asp-for="Role" class="form-select">
+                                <option value="">-- Select Role --</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Staff">Staff</option>
+                            </select>
+                            <span asp-validation-for="Role" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                <strong>Admin:</strong> Full system access including user management<br />
+                                <strong>Staff:</strong> Can manage tickets and categories
+                            </small>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-shield-check"></i> Assign Role
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
